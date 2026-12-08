@@ -40,5 +40,5 @@ else:
     if miss: sys.exit('missing parts: ' + ' '.join(miss))
     open(lst, 'w').write(''.join(f"file '{os.path.basename(part(i))}'\n" for i in range(N)))
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-i', 'audio/mix.wav', '-map', '0:v', '-map', '1:a',
-                    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True)
+                    '-c:v', 'copy', '-af', 'apad', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True)
     print(out)

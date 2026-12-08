@@ -206,7 +206,7 @@ const WK = {
     if (s.freeze) crowd.slice(0, 3).forEach((f, i) => { const a = i * 2.1 + .4; place(f, Math.cos(a) * 1.8, .5 + .3 * i, SZ + Math.sin(a) * 1.8, -a); pose(f, 'power', 'power'); ghostTint(f); f.g.rotation.x = .3; });
     if (s.rew) crowd.slice(0, 3).forEach((f, i) => { place(f, (i - 1) * .5, 0, SZ - .3 - i * .2, 0); pose(f, 'stand', 'power', .6); f.coreM.opacity = .3; });
     [() => look(0, lerp(2.2, 8.5, k), SZ + lerp(7, 5, k), 0, 0, SZ, 42),
-     () => orbit(0, 1, SZ, lerp(-.5, .1, k), 7.5, 2.3, .8, 38),
+     () => orbit(0, 1, SZ, lerp(-.6, .4, U(t, c)), lerp(7.8, 6.6, U(t, c)), 2.3, .8, 38),   // linear: holds up on long lines
      () => orbit(0, 1, SZ, lerp(.3, .9, k), 6, 5, .4, 40),
      () => look(0, 2.4, SZ + lerp(8, 5.5, k), 0, .9, SZ, 38)][v]();
     if (s.freeze) AIR.dust = 0xa0c8ff;
@@ -218,7 +218,7 @@ const WK = {
     crowd.slice(0, 4).forEach((f, i) => { place(f, XS[i], 0, SZ - i * .5, 0, SC[i]); pose(f, 'tall', 'tall', 0, .02 * i, t); ghostTint(f); f.haloM.opacity = .12 + .08 * i;
       const on = s.v === 1 ? 1 : ss(c.start + .5 + i * .6, c.start + .8 + i * .6, t);
       label('tier' + i, G[i], on * (s.v === 1 && i !== 1 ? .45 : 1), V(XS[i], SC[i] * 1.95 + .25, SZ - i * .5), s.v === 1 && i === 1); });
-    look(lerp(-1, 1, k), 2.4, SZ + lerp(10, 8.6, k), .3, 1.7, SZ - .6, 42);
+    look(lerp(-1.8, 1.8, U(t, c)), 2.4, SZ + lerp(10.4, 8.2, U(t, c)), .3, 1.7, SZ - .6, 42);   // linear pan and push
   },
   // two ghosts in one body, each holding the other down
   balance(t, c, s) {
