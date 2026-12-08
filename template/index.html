@@ -26,14 +26,15 @@ canvas{display:block;position:absolute;left:0;top:0;width:1920px;height:1080px}
 #card{position:absolute;opacity:0}
 #tcard{position:absolute;inset:0;opacity:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding-bottom:70px;
   background:radial-gradient(ellipse at 50% 46%,rgba(5,2,0,.5) 0%,rgba(5,2,0,.8) 72%);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
-#tcard .t{font:900 104px "Songti SC","Noto Serif SC",serif;letter-spacing:10px;white-space:nowrap;
+#tcard .glow{position:absolute;left:50%;top:46%;width:1100px;height:700px;margin:-350px 0 0 -550px;background:radial-gradient(ellipse at center,rgba(255,168,70,.2) 0%,rgba(255,140,40,.07) 40%,rgba(0,0,0,0) 70%)}
+#tcard .t{position:relative;font:900 104px "Songti SC","Noto Serif SC",serif;letter-spacing:10px;white-space:nowrap;
   background:linear-gradient(180deg,#fff1cf 0%,#f0b24c 60%,#a8661c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(255,150,50,.5))}
 #tcard .t b{color:#e0583a;-webkit-text-fill-color:#e0583a;margin:0 6px}
 #tcard.chapter .t{font-size:168px;letter-spacing:0}
-#tcard .ln{width:0;height:2px;margin:26px 0 22px;background:linear-gradient(90deg,rgba(224,166,74,0),#e0a64a,rgba(224,166,74,0))}
+#tcard .ln{position:relative;width:0;height:2px;margin:26px 0 22px;background:linear-gradient(90deg,rgba(224,166,74,0),#e0a64a,rgba(224,166,74,0))}
 #tcard.chapter .ln{width:300px}
 #tcard.title .ln{width:0;margin:14px 0 18px}
-#tcard .s{font:600 38px "Songti SC","Noto Serif SC",serif;color:#f3e6cc;letter-spacing:6px;white-space:nowrap;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+#tcard .s{position:relative;font:600 38px "Songti SC","Noto Serif SC",serif;color:#f3e6cc;letter-spacing:6px;white-space:nowrap;text-shadow:0 2px 12px rgba(0,0,0,.9)}
 #tcard .s i{font-style:normal;color:#e0a64a;margin:0 22px}
 #tcard.end .t{font-size:96px}
 </style></head><body>
@@ -42,7 +43,7 @@ canvas{display:block;position:absolute;left:0;top:0;width:1920px;height:1080px}
 <div id="ov">
   <div class="vig"></div><div id="grain"></div>
   <div id="labs"></div>
-  <div id="tcard"><div class="t"></div><div class="ln"></div><div class="s"></div></div>
+  <div id="tcard"><div class="glow"></div><div class="t"></div><div class="ln"></div><div class="s"></div></div>
   <div id="nav"></div>
   <div id="num"></div>
   <div id="ring"></div><div id="big"></div>

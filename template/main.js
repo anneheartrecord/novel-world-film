@@ -17,7 +17,8 @@ function drawCard(t0) {
     el.querySelector('.s').innerHTML = sub ? sub.split(/\s*·\s*/).join('<i>·</i>') : ''; }
   const op = ss(a, a + .6, t0) * (1 - ss(b - .5, b, t0)), u = clamp((t0 - a) / (b - a));
   el.style.display = 'flex'; el.style.opacity = op; $('labs').style.opacity = 1 - op;   // the last shot's labels give way
-  el.querySelector('.t').style.transform = `scale(${1 + .04 * u})`;   // a slow push keeps the card alive on a long gap
+  el.querySelector('.t').style.transform = `scale(${1 + .04 * u})`;   // a slow push and a drifting glow keep the card
+  el.querySelector('.glow').style.transform = `translateX(${lerp(-640, 640, u)}px)`;   // alive on a long gap (still_check)
   el.querySelector('.s').style.opacity = ss(a + .5, a + 1.1, t0); el.querySelector('.ln').style.opacity = ss(a + .3, a + .9, t0);
   return c;
 }

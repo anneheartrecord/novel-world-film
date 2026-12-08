@@ -146,7 +146,7 @@ python3 tools/plan_copy.py assemble outline.json   # 再拼一次：检查副题
 
 - **放字卡**：不管是假时间轴还是真时间轴，生成后马上跑 `python3 tools/cards.py`。它按真实的发声时间找出每章开头前那段静音，把 `audio/cards.json` 里的字卡放进去，写回 `audio/timeline.json` 和 `timeline.js`。片尾卡放在最后一句之后，全片会因此加长 3 秒左右，所以它要在 `score.py` 和 `mix.py` 之前跑。`voice/timeline.py` 会让一句字幕在屏幕上最多停 6 秒，章间停顿一长，上一章最后一句会压在字卡下面，`cards.py` 顺手把这几句截短，重写 `audio/subs.srt`。
 
-- **字卡怎么画**：字卡不是镜头，章间停顿里没有旁白可以挂场景，所以由 `main.js` 画在覆盖层上，压在上一章最后一个镜头上面：背景虚化压暗，3D 标签让开，字慢慢推近，导航提前亮到它介绍的那一章。所以上一章最后一个镜头不要加 `end=1` 黑场，让它在字卡底下接着动；全片最后一个镜头可以加，片尾卡就落在黑场上。
+- **字卡怎么画**：字卡不是镜头，章间停顿里没有旁白可以挂场景，所以由 `main.js` 画在覆盖层上，压在上一章最后一个镜头上面：背景虚化压暗，3D 标签让开，字慢慢推近，背后一团暖光从左漂到右，导航提前亮到它介绍的那一章。没有这团光时，压在一个慢推镜头上的章卡会被静止检查报成 3 秒不动。所以上一章最后一个镜头不要加 `end=1` 黑场，让它在字卡底下接着动；全片最后一个镜头可以加，片尾卡就落在黑场上。
 
 ### 6. 背景图取景
 
@@ -180,7 +180,7 @@ python3 tools/plan_copy.py assemble outline.json   # 再拼一次：检查副题
 
 - **素材名**：`python3 tools/check_assets.py`。镜头表和代码里用到的图名必须都在 `assets.js` 里。缺了不会报错，背景会退回手绘图、卡片退回默认、头像直接不显示，所以每次打包后、正式渲之前都跑一次。打包用 `pack_assets.py`，它每次从头重写 `assets.js`，打包命令要记在进度文件里，整条传。
 
-- **静止和字幕跟随**：`python3 $S/scripts/still_check.py out/<名>.mp4 --subs audio/subs.srt`，目标每分钟 2.2 段以内。片尾卡落在黑场上，用 `--allow <开始>-<结束>` 跳过，时间在 `timeline.json` 的 `cards` 最后一行。字幕换句时画面没在 1 秒内跟上的，多数是一个镜头念两三句，画面在动就可以接受。
+- **静止和字幕跟随**：`python3 $S/scripts/still_check.py out/<名>.mp4 --subs audio/subs.srt`，目标每分钟 2.2 段以内。片尾卡落在黑场上，万一被报静止，用 `--allow <开始>-<结束>` 跳过，时间在 `timeline.json` 的 `cards` 最后一行。字幕换句时画面没在 1 秒内跟上的，多数是一个镜头念两三句，画面在动就可以接受。
 
 - **抽帧和响度**：`analyze_video.py out/<名>.mp4 --out qa/final` 出全片抽帧拼图，逐格看有没有黑帧、切掉的主体、溢出的字；`audio_tools.py check audio/mix.wav --out qa/final-audio` 看响度和波形。
 
