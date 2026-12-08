@@ -275,6 +275,7 @@ python3 $S/scripts/render.py "cover/cover.html?layout=h" out/横封面-4x3.png -
 | 缺图时画面悄悄变了 | 缺素材不报错，自动退回 | 每次打包后跑 `check_assets.py` |
 | 导航高亮错一章 | 冷开场也算第 0 章，按 `i === ch - 1` 写会错位 | `main.js` 里用 `i === ch`，冷开场的导航字留空，空字不占格也不亮 |
 | 一条片子里出现两种声音 | Gemini 429 后 tts 自动换成了 edge-tts | 长片一律 `--no-fallback`，等额度 |
+| 片名卡没地方放，第一章第一个字被切掉半个 | Whisper 在一段长配音中间幻听了十几秒，切点附近的词全是错的，最宽的静音只有 0 秒 | `join_voice.py` 遇到切点静音不足 0.15 秒就停下并报出位置；对那一段前后截一小段重跑 `voice/align.py`，把结果加上截取起点的时间换进 `pNN-seg.json`，再拼 |
 
 ## 时间预算
 

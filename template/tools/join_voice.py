@@ -10,13 +10,17 @@ chapter, where its chapter card goes (tools/cards.py). The reference films stop 
 Each part is slowed to --target characters per second with atempo (never sped up, never below --min-tempo): TTS
 runs come back at different speeds (4.7–5.6 chars/s seen), and a long film sounds rushed above about 4.8.
 The cut before a chapter goes in the longest silence among the few words around that chapter's first phrase, found
-by its position in the script, so a recognition error near the boundary can't move the cut.
+by its position in the script, so a recognition error near the boundary can't move the cut. If the widest silence there
+is under --min-gap, the words around the boundary are probably garbage (Whisper sometimes hallucinates over 10-20 s of
+a long part): the join stops instead of cutting through a word. Re-run voice/align.py on a clip around that spot, put
+its segments into pNN-seg.json in place of the bad ones (shift their times by the clip start), and join again.
 Writes audio/voice.wav, audio/narration.txt (one line per narration line) and <dir>/chapters.json (chapter starts).
 """
 import argparse, json, re, subprocess, wave
 import numpy as np
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument('--dir', default='audio/world'); ap.add_argument('--target', type=float, default=4.2); ap.add_argument('--min-tempo', type=float, default=.8)
+ap.add_argument('--min-gap', type=float, default=.15, help='stop when the silence at a chapter cut is shorter than this')
 A = ap.parse_args()
 TARGET, MIN_TEMPO, DIR = A.target, A.min_tempo, A.dir
 J = json.load(open(f'{DIR}/joins.json'))
@@ -49,6 +53,9 @@ for p in J['parts']:
             gap = words[k]['start'] - words[k - 1]['end']
             if best is None or gap > best[0]: best = (gap, (words[k]['start'] + words[k - 1]['end']) / 2)
         cuts.append(best[1]); print(f'{p}: tempo {tempo:.3f}, cut at {best[1]:.2f}s (gap {best[0]:.2f}s) before {ph}')
+        if best[0] < A.min_gap:
+            raise SystemExit(f'{p}: no silence near "{ph}" (widest {best[0]:.2f}s at {best[1] * tempo:.1f}s of {p}.wav); '
+                             f'the alignment there is probably wrong: re-align a clip around it and patch {p}-seg.json')
     if not cuts: print(f'{p}: tempo {tempo:.3f}')
     bounds = [0] + [int(c * sr) for c in cuts] + [len(x)]
     for a, b in zip(bounds, bounds[1:]):
