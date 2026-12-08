@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#120a05;overflow:hidden;width:1920px;height:1080px}
+canvas{display:block;position:absolute;left:0;top:0;width:1920px;height:1080px}
+#bloom{mix-blend-mode:screen;opacity:.85}
+#ov{position:absolute;inset:0;pointer-events:none}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(0,0,0,0) 48%,rgba(8,4,1,.8) 100%)}
+#grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay}
+#dim{position:absolute;inset:0;background:#050200;opacity:0}
+#flash{position:absolute;inset:0;background:#ffe3b0;opacity:0;mix-blend-mode:screen}
+#nav{position:absolute;left:64px;top:50px;font:500 28px "Songti SC","Noto Serif SC",serif;color:rgba(236,214,180,.42);letter-spacing:4px;white-space:nowrap}
+#nav span{display:inline-block;padding-bottom:6px}
+#nav .ep{color:#f1d7a6}
+#nav .on{color:#f6e2b8;font-weight:700;border-bottom:3px solid #e0a64a}
+#nav i{font-style:normal;margin:0 12px;opacity:.6}
+#sub{position:absolute;left:0;right:0;bottom:62px;text-align:center;font:600 44px "Songti SC","Noto Serif SC",serif;color:#f7ecd8;letter-spacing:3px;text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.9)}
+#num{position:absolute;right:96px;top:118px;text-align:right;font:900 118px "Songti SC",serif;color:#f1c46b;text-shadow:0 0 26px rgba(255,170,60,.45);white-space:nowrap;opacity:0}
+#num small{display:block;font:500 28px "Songti SC",serif;color:#caa36a;letter-spacing:8px;margin-top:-4px}
+#big{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font:900 200px "Songti SC",serif;letter-spacing:16px;white-space:nowrap;opacity:0;
+  background:linear-gradient(180deg,#fff1cf 0%,#f0b24c 55%,#a8661c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(255,150,50,.55))}
+#big.red{background:linear-gradient(180deg,#ffe0d0 0%,#ff6a3a 55%,#8a1a0a 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 30px rgba(255,60,30,.55))}
+#ring{position:absolute;left:50%;top:42%;width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;border:6px solid rgba(255,214,150,.9);box-shadow:0 0 40px rgba(255,160,60,.6);opacity:0}
+.lab{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;color:#f6e6c6;font:600 30px "Songti SC",serif;letter-spacing:4px;text-shadow:0 0 14px rgba(0,0,0,.9);opacity:0}
+.lab .o{display:inline-block;width:16px;height:16px;border-radius:50%;border:3px solid #f0c06a;box-shadow:0 0 12px #f0a040;margin-right:12px;vertical-align:2px}
+.lab.red{color:#ffd7c8}.lab.red .o{border-color:#ff6a4a;box-shadow:0 0 14px #ff3a1a}
+#card{position:absolute;opacity:0}
+</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<canvas id="bloom" width="960" height="540"></canvas>
+<div id="ov">
+  <div class="vig"></div><div id="grain"></div>
+  <div id="labs"></div>
+  <div id="nav"></div>
+  <div id="num"></div>
+  <div id="ring"></div><div id="big"></div>
+  <div id="sub"></div>
+  <div id="dim"></div><div id="flash"></div>
+</div>
+<script src="three.iife.js"></script>
+<script src="timeline.js"></script>
+<script src="words.js"></script>
+<script src="world-data.js"></script>
+<script src="assets.js"></script>
+<script src="kit.js"></script>
+<script src="sets.js"></script>
+<script src="paint.js"></script>
+<script src="shots-lib.js"></script>
+<script src="cast.js"></script>
+<script src="world.js"></script>
+<script src="main.js"></script>
+</body></html>

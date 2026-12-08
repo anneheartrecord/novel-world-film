@@ -1,0 +1,6 @@
+out/
+qa/
+__pycache__/
+*.pyc
+.DS_Store
+template/audio/*.wav

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>封面</title>
+<style>
+  html, body { margin: 0; background: #120c07; overflow: hidden; }
+  #c { position: relative; overflow: hidden; background: #1a120b; }
+  #bg { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; }
+  .veil { position: absolute; inset: 0; pointer-events: none; }
+  .title { position: absolute; left: 0; right: 0; text-align: center; font-family: "Songti SC", "STSong", serif; font-weight: 900;
+           color: transparent; -webkit-background-clip: text; background-clip: text;
+           background-image: linear-gradient(180deg, #fff4d2 0%, #f5d590 28%, #d09a48 52%, #f3d898 70%, #a8742e 100%);
+           -webkit-text-stroke: 2px rgba(70, 40, 12, .55); white-space: nowrap; }
+  .shadow { position: absolute; left: 0; right: 0; text-align: center; font-family: "Songti SC", "STSong", serif; font-weight: 900;
+            color: rgba(20, 10, 2, .85); filter: blur(10px); white-space: nowrap; }
+  .mark { position: absolute; display: flex; align-items: center; gap: 10px; font-family: "Songti SC", serif; font-weight: 900; color: rgba(245, 232, 205, .92);
+          text-shadow: 0 2px 6px rgba(0, 0, 0, .8); }
+  .mark img { border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(240, 210, 150, .6); }
+  .node { position: absolute; border-radius: 50%; border: 3px solid #f3d38c; box-sizing: border-box;
+          box-shadow: 0 0 10px 3px rgba(255, 196, 90, .55), inset 0 0 6px rgba(255, 200, 100, .6); background: rgba(40, 24, 8, .55); }
+  .node::after { content: ""; position: absolute; left: 50%; top: 50%; width: 30%; height: 30%; transform: translate(-50%, -50%); border-radius: 50%; background: #ffe3a0; }
+  .tag { position: absolute; transform: translate(-50%, -100%); font-family: "Songti SC", serif; font-weight: 900; color: #f6e8c8; white-space: nowrap;
+         background: linear-gradient(180deg, rgba(34, 22, 12, .92), rgba(18, 11, 5, .92)); border: 1.5px solid rgba(226, 186, 116, .55);
+         box-shadow: 0 3px 10px rgba(0, 0, 0, .6); letter-spacing: 2px; }
+  .lake { border-color: #ff9a5a; box-shadow: 0 0 14px 4px rgba(255, 120, 60, .5); }
+  .tag.red { color: #ffd7c2; border-color: rgba(255, 140, 90, .7); }
+</style></head>
+<body><div id="c"><img id="bg"></div>
+<script src="cover-data.js"></script>
+<script>
+// Usage: cover.html?layout=v|h  (all content lives in cover-data.js; ?img=... and ?mark=0 override it)
+// v = 3:4 vertical (1080x1440): two-line gold title on top, map below.
+// h = 4:3 horizontal (1440x1080): title on the left, map on the right.
+const Q = new URLSearchParams(location.search), CFG = window.COVER || {};
+const IMGSRC = Q.get('img') || CFG.img || '', LAYOUT = Q.get('layout') || 'v', MARK = CFG.mark && Q.get('mark') !== '0';
+const SRC_W = CFG.srcW || 1080, SRC_H = CFG.srcH || 1440;   // generated art size (agy_image.py --aspect 3:4)
+// node positions are in source-image pixels; see cover-data.js
+const NODES = CFG.nodes || [];
+const C = document.getElementById('c'), bg = document.getElementById('bg');
+function el(tag, cls, css, html) { const e = document.createElement(tag); if (cls) e.className = cls; Object.assign(e.style, css); if (html != null) e.innerHTML = html; C.appendChild(e); return e; }
+
+function build() {
+  const V = LAYOUT === 'v', W = V ? 1080 : 1440, H = V ? 1440 : 1080;
+  Object.assign(C.style, { width: W + 'px', height: H + 'px' });
+  // background art: vertical zooms in from the bottom so the map fills the width;
+  // horizontal crops the parchment and pushes it to the right two-thirds
+  let s, ox, oy;
+  const fv = CFG.fitV || { s: 1.15 }, fh = CFG.fitH || { s: 1.0, ox: 440, oy: -405 };
+  if (V) { s = fv.s; ox = fv.ox != null ? fv.ox : (W - SRC_W * s) / 2; oy = fv.oy != null ? fv.oy : H - SRC_H * s; }
+  else { s = fh.s; ox = fh.ox; oy = fh.oy; }
+  Object.assign(bg.style, { width: SRC_W * s + 'px', height: SRC_H * s + 'px', left: ox + 'px', top: oy + 'px', transformOrigin: '0 0' });
+  const P = (x, y) => [ox + x * s, oy + y * s];
+  // veils: warm light from the top, dark vignette, fog at the bottom
+  el('div', 'veil', { background: V
+      ? 'radial-gradient(ellipse 70% 38% at 50% 14%, rgba(255,214,150,.22), rgba(0,0,0,0) 70%), radial-gradient(ellipse 85% 75% at 50% 55%, rgba(0,0,0,0) 55%, rgba(8,4,1,.75) 100%)'
+      : 'linear-gradient(90deg, rgba(12,7,3,.9) 0%, rgba(12,7,3,.6) 30%, rgba(12,7,3,0) 44%), radial-gradient(ellipse 60% 45% at 24% 30%, rgba(255,214,150,.16), rgba(0,0,0,0) 70%), radial-gradient(ellipse 90% 80% at 62% 55%, rgba(0,0,0,0) 55%, rgba(8,4,1,.7) 100%)' });
+  el('div', 'veil', { background: 'linear-gradient(0deg, rgba(14,8,3,.55) 0%, rgba(14,8,3,0) 16%)' });
+  if (!V) el('div', 'veil', { background: 'linear-gradient(90deg, #160e07 0px, #160e07 470px, rgba(22,14,7,0) 640px)' });
+  // nodes and tags
+  const k = V ? 1 : .95, R = 15 * k, FS = Math.round(36 * k);
+  for (const n of NODES) {
+    const [x, y] = P(n.x, n.y);
+    if (!n.lake) el('div', 'node', { left: x - R + 'px', top: y - R + 'px', width: 2 * R + 'px', height: 2 * R + 'px' });
+    el('div', 'tag' + (n.red ? ' red' : ''), { left: x + (n.dx || 0) * k + 'px', top: y + (n.dy != null ? n.dy : -R - 10) * k + 'px', fontSize: FS + 'px', padding: `${5 * k}px ${12 * k}px` });
+  }
+  [...C.querySelectorAll('.tag')].forEach((t, i) => { t.textContent = NODES[i].t; });
+  // title: blurred dark copy underneath, gold copy on top
+  const lines = CFG.title || ['书名', '世界全图'];
+  if (V) {
+    const FS2 = 208, top0 = 78, gap = 232;
+    lines.forEach((l, i) => { el('div', 'shadow', { top: top0 + i * gap + 14 + 'px', fontSize: FS2 + 'px', letterSpacing: '8px' }, l); el('div', 'title', { top: top0 + i * gap + 'px', fontSize: FS2 + 'px', letterSpacing: '8px' }, l); });
+  } else {
+    const FS2 = 150, top0 = 330, gap = 186, left = 56;
+    lines.forEach((l, i) => {
+      el('div', 'shadow', { top: top0 + i * gap + 14 + 'px', left: left + 'px', right: 'auto', textAlign: 'left', fontSize: FS2 + 'px', letterSpacing: '6px' }, l);
+      el('div', 'title', { top: top0 + i * gap + 'px', left: left + 'px', right: 'auto', textAlign: 'left', fontSize: FS2 + 'px', letterSpacing: '6px' }, l);
+    });
+  }
+  if (MARK) {
+    const m = el('div', 'mark', { left: '34px', top: '30px', fontSize: '34px' });
+    if (CFG.mark.img) { const im = document.createElement('img'); im.src = CFG.mark.img; im.width = im.height = 50; m.appendChild(im); }
+    m.appendChild(document.createTextNode(CFG.mark.text || ''));
+  }
+}
+window.ready = false;
+function done() { build(); Promise.all([...document.images].filter(i => i !== bg).map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))).then(() => { window.ready = true; }); }
+if (IMGSRC) { bg.onload = done; bg.onerror = () => { bg.style.display = 'none'; done(); }; bg.src = IMGSRC; } else { bg.style.display = 'none'; done(); }
+window.render = () => {};
+</script></body></html>
