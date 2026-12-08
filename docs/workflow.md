@@ -1,8 +1,8 @@
 # 网文世界全图长片：一条视频讲完一部小说的世界观
 
-> 来源：抖音上一口气看懂某书世界全图这类长片（横版、二十分钟上下、暖琥珀色 3D 发光火柴人、左上章节导航、底部衬线字幕）。按这套流程完整做过一期：16 章、350 句旁白、186 个镜头、23 分 22 秒。之后又拆了一个头部账号点赞最高的五条，把故事脉络改成先讲世界，见 `story-arc.md`。下面的流程、数字和坑都来自这两次的记录。
+> 来源：抖音上一口气看懂某书世界全图这类长片（横版、二十分钟上下、暖琥珀色 3D 发光火柴人、左上章节导航、底部衬线字幕）。按这套流程完整做过一期：16 章、350 句旁白、186 个镜头、23 分 22 秒。之后又拆了一个头部账号点赞最高的五条，把故事脉络改成先讲世界；再用它做了一条《玄鉴仙族》样片，听着像报名单，又对照那五条把开场、正文和字卡改了一轮，见 `story-arc.md`。下面的流程、数字和坑都来自这几次的记录。
 >
-> 引擎在仓库的 `template/`，拷进工程目录就能渲：自带一个虚构世界的示例，冷开场、两章和尾声，背景全用代码手绘，不需要任何生成图。
+> 引擎在仓库的 `template/`，拷进工程目录就能渲：自带一个虚构世界的示例，冷开场、两章、尾声和三张字卡，背景全用代码手绘，不需要任何生成图。
 
 ## 什么时候走这条路
 
@@ -13,7 +13,7 @@
 | 项 | 抖音短片 | 世界全图长片 |
 |---|---|---|
 | 时长 | 50 秒到 2 分钟 | 20 到 25 分钟，由查实的设定决定，不拿没核实的东西凑 |
-| 结构 | 一个钩子讲到底 | 冷开场加 4 到 10 章，每章 2 到 4 分钟，按世界的层次排；左上导航一章一个字，按章高亮 |
+| 结构 | 一个钩子讲到底 | 冷开场加 4 到 10 章，每章 2 到 4 分钟，按世界的层次排，章与章之间停下来放字卡；左上导航一章一个字，按章高亮 |
 | 配音 | 1.25 倍速 | Gemini Charon 原速合成，再按段统一拉到每秒约 4.2 字 |
 | 镜头 | 逐个手写 | 一张镜头表驱动通用镜头，只有关键时刻手写 |
 | 画面素材 | 代码为主 | 每个地点一张生成背景图，缺图时用代码手绘的剪影顶上 |
@@ -23,7 +23,7 @@
 
 - **一条视频讲完整个世界观**：按世界观的结构讲，覆盖全书，不顺着前几十章剧情走。第一期先按前 88 章剧情写了一版，看完发现应该一条讲完背后的世界观，整版重写。书太厚时可以分上下集，上集讲世界，下集讲真相。
 
-- **先讲世界，主角放到最后**：冷开场是一个地方的画面加一句这是某某的世界，正文一章讲世界的一层，主角在尾声才醒来。第一期开场讲的是主角刷到一条帖子，10 秒就点了主角的名字，前几章顺着他的经历走，后来对照那五条才改过来。完整的骨架和实测数字见 `story-arc.md`。
+- **先讲世界，主角放到最后**：冷开场摆出这本书独有的那件东西，加一句这是某某的世界和一条核心规则；正文一章讲世界的一层，从规则推到结论，不报名单；主角在尾声才醒来。第一期开场讲的是主角刷到一条帖子，10 秒就点了主角的名字；第二期《玄鉴仙族》样片开场是五个地名，力量体系那章把境界名字依次念了一遍。完整的骨架和实测数字见 `story-arc.md`。
 
 - **先出一段预览给用户看**：用开头几章做一条三分钟左右的预览片，用户认可画风和讲法再上全量。预览片里的手写镜头可以在全片里直接复用，那一期有 17% 的时长来自预览片的镜头。
 
@@ -51,15 +51,19 @@
 
 文案动笔前，先把整片的骨架写进 `outline.json`，格式照 `template/outline.example.json`：
 
-- **冷开场**：`image` 写一个地方从远到近的 3 到 5 个画面要素，`core_rule` 写点题之后紧跟的那条核心规则；
+- **全片**：`theme` 写全片要讲清的那件事，一句话；
 
-- **章**：每章一个导航字、一个名字、它讲世界的哪一层（`layer`），`beats` 一项是一句要讲的事，一章 25 到 60 项；章尾要抛问题的写在 `bridge`；
+- **冷开场**：`device` 写这本书独有的那件东西，一到三个名词；`image` 写它从远到近的 3 到 5 个画面要素；`core_rule` 写点题之后紧跟的那条核心规则；
+
+- **章**：每章一个导航字，取自书里的名词，一个名字，它讲世界的哪一层（`layer`）；`claim` 是这一章推出来的结论；`beats` 一项是一句要讲的事，按推演排，每项从上一项推出来，一章 25 到 60 项；章尾要抛问题的写在 `bridge`；
 
 - **尾声**：主角醒来或登场的画面，名字放在最后；
 
 - **事实**：每章自己的 `facts`，每条带出处；屏上大数字写在 `nums` 里，指向一条带具体章节的事实。
 
-然后 `python3 tools/plan_copy.py lint outline.json`。它按实测的规律检查：章数是否在 4 到 10、每章是否在 110 到 330 秒之间、冷开场会不会超过 50 秒、主角名字有没有提前出现、历史章是不是放得太靠前、大数字有没有落到具体章节。
+- **字卡**：`card_title` 是片名卡上书名后面那几个字，默认世界全图；上集的 `next_part` 写下集的名字，放在片尾卡上。
+
+然后 `python3 tools/plan_copy.py lint outline.json`。它按实测的规律检查：开场那件东西有没有摆进画面、后面的章用不用得到它，开场念到的名词有没有一去不回，每章有没有结论、beats 里是不是堆了名单，章数是否在 4 到 10、每章是否在 110 到 330 秒之间、冷开场会不会超过 50 秒、主角名字有没有提前出现、历史章是不是放得太靠前、大数字有没有落到具体章节。
 
 ### 3. 全量文案
 
@@ -71,7 +75,18 @@ python3 $S/scripts/gemini_copy.py gen copy/01/brief.json copy/01/copy.json
 python3 $S/scripts/gemini_copy.py check copy/01/brief.json copy/01/copy.json
 ```
 
-每份都要过 `check`，事实或听感不对就写进反馈让它重写，不自己改措辞。全部写完后 `python3 tools/plan_copy.py assemble outline.json` 拼出 `audio/script.txt`：章与章之间空一行，每章第一行是章标题，后面一句一行，这份稿子是后面所有工具的输入。它同时打印镜头表要用的 `NAV`，冷开场那一章是空字，导航上不亮任何一格。
+每份都要过 `check`，事实或听感不对就写进反馈让它重写，不自己改措辞。`gen` 一律加 `--model gemini-4-hydrogen-high`。全部写完后 `python3 tools/plan_copy.py assemble outline.json` 拼出 `audio/script.txt`：章与章之间空一行，每章第一行是章标题，后面一句一行，这份稿子是后面所有工具的输入。它同时打印镜头表要用的 `NAV`，冷开场那一章是空字，导航上不亮任何一格；再报出每章的列举密度，和开场那件东西在每章出现了几次。
+
+字卡在旁白之后写，因为副题要从旁白里摘：
+
+```bash
+python3 tools/plan_copy.py cards outline.json      # copy/cards/brief.json：片名卡和每张章卡的副题，整条旁白一起给它
+python3 $S/scripts/gemini_copy.py gen copy/cards/brief.json copy/cards/copy.json --model gemini-4-hydrogen-high
+python3 $S/scripts/gemini_copy.py check copy/cards/brief.json copy/cards/copy.json
+python3 tools/plan_copy.py assemble outline.json   # 再拼一次：检查副题，写出 audio/cards.json
+```
+
+副题每一项都要原样出自旁白，不是的话 `assemble` 报错、不写 `cards.json`，把问题写进反馈让 Gemini 重写。上集的片尾卡是固定的上集完加下集名字，不用写。
 
 第一期 16 章 350 句，6,571 个朗读字，平均每句 18.8 字。
 
@@ -79,9 +94,9 @@ python3 $S/scripts/gemini_copy.py check copy/01/brief.json copy/01/copy.json
 
 - **分段合成**：两章一段，`python3 $S/scripts/voice/tts.py audio/world/w01.txt audio/world/w01.wav --voice Charon --speed 1.0 --no-fallback`。`--no-fallback` 让 Gemini 报 429 时直接停下，不会中途掉到 edge-tts，一条片子里出现两种声音。额度当天用完要等北京时间 15 到 16 点重置。
 
-- **逐段对齐**：每段跑 `align.py` 得到 `wNN-seg.json`，再准备 `wNN-lines.txt`，一句一行，和 `joins.json`，里面写每段内部各章的第一句。
+- **逐段对齐**：每段跑 `align.py` 得到 `wNN-seg.json`，再准备 `wNN-lines.txt`，一句一行，和 `joins.json`，里面写每段内部各章的第一句，以及两种停顿：`title_pause` 是冷开场之后放片名卡的那一段，默认 7 秒；`pause` 是之后每章开头放章卡的那一段，默认 5 秒。
 
-- **统一语速再拼接**：`python3 tools/join_voice.py`。脚本按段把语速拉到每秒 4.2 字，只放慢不加快。对标长片的转写稿实测每秒 3.8 到 4.3 字；第一期按 1.15 倍合成再拉到每秒 4.75 字，比对标快一成多，所以现在改成原速合成、目标 4.2。每章开头的切点按这一章第一句在稿子里的位置找，取附近最长的静音，章间留 0.9 秒。
+- **统一语速再拼接**：`python3 tools/join_voice.py`。脚本按段把语速拉到每秒 4.2 字，只放慢不加快。对标长片的转写稿实测每秒 3.8 到 4.3 字；第一期按 1.15 倍合成再拉到每秒 4.75 字，比对标快一成多，所以现在改成原速合成、目标 4.2。每章开头的切点按这一章第一句在稿子里的位置找，取附近最长的静音，再插进上面两种停顿。第二期样片章间只留了 0.9 秒，没地方放字卡；对标点题后停 8 到 11 秒，章间停 4 到 8 秒。
 
 - **整条再对齐一次**：拼好的 `audio/voice.wav` 再跑一遍 `align.py` 和 `say_check.py`，听 NUM 行。
 
@@ -121,13 +136,17 @@ python3 $S/scripts/gemini_copy.py check copy/01/brief.json copy/01/copy.json
 
   屏上所有字都原样取自 Gemini 写的稿子，不在表里现编。
 
-- **先用假时间轴**：配音没好之前，`python3 tools/dry_timeline.py --script <旁白稿> --cps 4.2` 按每句的字数和目标语速排一条时间轴（不加 `--cps` 时每句 4 秒），静帧、分章渲染、拼接都能先跑通。
+- **先用假时间轴**：配音没好之前，`python3 tools/dry_timeline.py --script <旁白稿> --cps 4.2` 按每句的字数和目标语速排一条时间轴（不加 `--cps` 时每句 4 秒），章间停顿取 `joins.json` 里的值，静帧、分章渲染、拼接都能先跑通。
 
 - **配音好了换真时间轴**：`python3 $S/scripts/voice/timeline.py`。生成后检查两点：
 
   - 场景起点严格递增；
 
   - 每章第一个场景落在拼接切点上。
+
+- **放字卡**：不管是假时间轴还是真时间轴，生成后马上跑 `python3 tools/cards.py`。它按真实的发声时间找出每章开头前那段静音，把 `audio/cards.json` 里的字卡放进去，写回 `audio/timeline.json` 和 `timeline.js`。片尾卡放在最后一句之后，全片会因此加长 3 秒左右，所以它要在 `score.py` 和 `mix.py` 之前跑。`voice/timeline.py` 会让一句字幕在屏幕上最多停 6 秒，章间停顿一长，上一章最后一句会压在字卡下面，`cards.py` 顺手把这几句截短，重写 `audio/subs.srt`。
+
+- **字卡怎么画**：字卡不是镜头，章间停顿里没有旁白可以挂场景，所以由 `main.js` 画在覆盖层上，压在上一章最后一个镜头上面：背景虚化压暗，3D 标签让开，字慢慢推近，导航提前亮到它介绍的那一章。所以上一章最后一个镜头不要加 `end=1` 黑场，让它在字卡底下接着动；全片最后一个镜头可以加，片尾卡就落在黑场上。
 
 ### 6. 背景图取景
 
@@ -145,7 +164,7 @@ python3 $S/scripts/gemini_copy.py check copy/01/brief.json copy/01/copy.json
 
 ### 8. 配乐与混音
 
-`score.py --palette cine` 按全片时长出配乐，画面上有敲门、播放录音这类动作的地方加对应音效，再 `mix.py --score audio/score.wav --open-boost 10 --open-lift 5`。那一期混完 -14.1 LUFS，真峰值 -2.9 dBTP。
+`cards.py` 跑完之后，`score.py --palette cine` 按全片时长出配乐，画面上有敲门、播放录音这类动作的地方加对应音效，再 `mix.py --score audio/score.wav --open-boost 10 --open-lift 5`。那一期混完 -14.1 LUFS，真峰值 -2.9 dBTP。
 
 ### 9. 分章渲染与拼接
 
@@ -161,7 +180,7 @@ python3 $S/scripts/gemini_copy.py check copy/01/brief.json copy/01/copy.json
 
 - **素材名**：`python3 tools/check_assets.py`。镜头表和代码里用到的图名必须都在 `assets.js` 里。缺了不会报错，背景会退回手绘图、卡片退回默认、头像直接不显示，所以每次打包后、正式渲之前都跑一次。打包用 `pack_assets.py`，它每次从头重写 `assets.js`，打包命令要记在进度文件里，整条传。
 
-- **静止和字幕跟随**：`python3 $S/scripts/still_check.py out/<名>.mp4 --subs audio/subs.srt`，目标每分钟 2.2 段以内。字幕换句时画面没在 1 秒内跟上的，多数是一个镜头念两三句，画面在动就可以接受。
+- **静止和字幕跟随**：`python3 $S/scripts/still_check.py out/<名>.mp4 --subs audio/subs.srt`，目标每分钟 2.2 段以内。片尾卡落在黑场上，用 `--allow <开始>-<结束>` 跳过，时间在 `timeline.json` 的 `cards` 最后一行。字幕换句时画面没在 1 秒内跟上的，多数是一个镜头念两三句，画面在动就可以接受。
 
 - **抽帧和响度**：`analyze_video.py out/<名>.mp4 --out qa/final` 出全片抽帧拼图，逐格看有没有黑帧、切掉的主体、溢出的字；`audio_tools.py check audio/mix.wav --out qa/final-audio` 看响度和波形。
 
@@ -219,25 +238,29 @@ python3 $S/scripts/render.py "cover/cover.html?layout=h" out/横封面-4x3.png -
 
 | 文件 | 作用 |
 |---|---|
-| `index.html`、`main.js` | 覆盖层样式、时间轴调度、左上导航、砸字、字幕 |
+| `index.html`、`main.js` | 覆盖层样式、时间轴调度、左上导航、砸字、字卡、字幕 |
 | `kit.js` | 渲染器、火柴人、卡片、标签、粒子、泛光、颗粒、相机 |
 | `sets.js` | 街道、教室、黑暗空间、手机、舞台五个场景和各种道具 |
 | `paint.js` | 手绘剪影背景，以及给生成图取景的 `backTex` |
 | `shots-lib.js`、`cast.js` | 可复用的手写镜头、角色，以及被 pre 调用的手写镜头 |
 | `world.js` | 镜头表驱动的各种通用镜头 |
-| `outline.example.json` | 示例的叙事骨架：冷开场、两章、尾声和每章的事实 |
-| `copy/` | 示例的文案任务单和 Gemini 写好的稿子，一段一个目录 |
+| `outline.example.json` | 示例的叙事骨架：主题、开场那件东西、两章和各自的结论、尾声和每章的事实 |
+| `copy/` | 示例的文案任务单和 Gemini 写好的稿子，一段一个目录，字卡在 `copy/cards/` |
+| `audio/cards.json` | 示例的三张字卡：片名卡、第 2 章的章卡、片尾卡 |
 | `words.js`、`shot_table.py`、`audio/script.txt` | 示例的屏上文字、镜头表、旁白稿 |
 | `cover/cover.html`、`cover/cover-data.js` | 3:4 和 4:3 封面，内容全写在 cover-data.js 里 |
-| `tools/` | plan_copy、build_world、dry_timeline、join_voice、render_chapters、stills、pack_assets、check_assets、gen_world_images |
+| `tools/` | plan_copy、build_world、dry_timeline、cards、join_voice、render_chapters、stills、pack_assets、check_assets、gen_world_images |
 
-上手顺序：拷整个目录到工程里，跑 `build_world.py` 和 `dry_timeline.py --cps 4.2`，生成一条静音的 `audio/mix.wav`，再跑 `stills.py`、`render_chapters.py render all`、`join`，能出一条约 1 分 50 秒的示例片。然后照 `outline.example.json` 写自己的骨架，按第 2、3 步出旁白稿，再改镜头表。
+上手顺序：拷整个目录到工程里，跑 `build_world.py`、`dry_timeline.py --cps 4.2` 和 `cards.py`，生成一条静音的 `audio/mix.wav`，再跑 `stills.py`、`render_chapters.py render all`、`join`，能出一条约 2 分 21 秒的示例片。然后照 `outline.example.json` 写自己的骨架，按第 2、3 步出旁白稿，再改镜头表。
 
 ## 踩过的坑
 
 | 现象 | 原因 | 怎么办 |
 |---|---|---|
 | 第一版看着像剧情复述，开场 10 秒就点了主角的名字 | 顺着主角的经历一章一章往下讲 | 按 `story-arc.md` 先讲世界，主角放尾声；`plan_copy.py lint` 拦住骨架里提前出现的主角名，`assemble` 再查一遍写出来的稿子 |
+| 主角放到了尾声，听着还是平铺直叙 | 开场选了一片山水，讲完不再出现；正文把等级名字依次念一遍 | 开场摆出书里独有的那件东西，`opening.device` 写下来，`lint` 查它有没有回来；每章写 `claim`，按推演写；`lint` 和 `assemble` 都会报名单 |
+| 文案 check 报冷开场缺了一个不该提前说的词 | 保留词按事实挑，事实里写了谜底 | `plan_copy.py` 只按这一段的 beats 挑保留词 |
+| 上一章最后一句字幕压在章卡下面 | `voice/timeline.py` 让字幕最多停 6 秒 | `cards.py` 截短压到字卡的字幕，`main.js` 在字卡期间不显示字幕 |
 | 16 章每章 80 秒，导航挤满一排，每章都没讲透 | 按书里的事件分章 | 按世界的层次并成 4 到 10 章，每章 2 到 4 分钟 |
 | 长片听着赶 | 配音 1.15 倍再拉到每秒 4.75 字 | 原速合成，`join_voice.py` 拉到每秒 4.2 字 |
 | 文案 check 报必须出现的词没出现 | 保留词表整张塞进每一段任务单 | `plan_copy.py` 只把这一段事实里用到的保留词放进任务单 |
