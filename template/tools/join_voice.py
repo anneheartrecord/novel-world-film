@@ -4,7 +4,9 @@
   python3 tools/join_voice.py [--dir audio/world] [--target 4.2] [--min-tempo .8]
 In --dir: pNN.wav (one TTS run, usually two chapters), pNN-seg.json (voice/align.py on that wav), pNN.txt (its text),
 pNN-lines.txt (the same text one narration line per line) and joins.json:
-  {"parts": ["w01", "w02"], "splits": {"w01": ["first words of chapter 2"]}, "pause": 0.9, "lead": 0.6}
+  {"parts": ["w01", "w02"], "splits": {"w01": ["first words of chapter 1"]}, "title_pause": 7, "pause": 5, "lead": 0.6}
+title_pause is the silence after the cold open, where the title card goes; pause is the silence before every later
+chapter, where its chapter card goes (tools/cards.py). The reference films stop the narration 4 to 11 seconds there.
 Each part is slowed to --target characters per second with atempo (never sped up, never below --min-tempo): TTS
 runs come back at different speeds (4.7–5.6 chars/s seen), and a long film sounds rushed above about 4.8.
 The cut before a chapter goes in the longest silence among the few words around that chapter's first phrase, found
@@ -18,6 +20,7 @@ ap.add_argument('--dir', default='audio/world'); ap.add_argument('--target', typ
 A = ap.parse_args()
 TARGET, MIN_TEMPO, DIR = A.target, A.min_tempo, A.dir
 J = json.load(open(f'{DIR}/joins.json'))
+PAUSE, TITLE_PAUSE = J.get('pause', 5.0), J.get('title_pause', 7.0)
 def rd(p):
     with wave.open(p) as w: return w.getframerate(), np.frombuffer(w.readframes(w.getnframes()), np.int16)
 out, sr0, lines, chap, pos = [], None, [], [], 0.0
@@ -49,10 +52,10 @@ for p in J['parts']:
     if not cuts: print(f'{p}: tempo {tempo:.3f}')
     bounds = [0] + [int(c * sr) for c in cuts] + [len(x)]
     for a, b in zip(bounds, bounds[1:]):
-        if out: out.append(np.zeros(int(J['pause'] * sr), np.int16)); pos += J['pause']
-        chap.append(round(J['lead'] + pos, 2)); out.append(x[a:b]); pos += (b - a) / sr
+        if out: gap = TITLE_PAUSE if len(chap) == 1 else PAUSE; out.append(np.zeros(int(gap * sr), np.int16)); pos += gap
+        chap.append(round(J.get('lead', .6) + pos, 2)); out.append(x[a:b]); pos += (b - a) / sr
     lines += [l.strip() for l in open(f'{base}-lines.txt', encoding='utf-8') if l.strip()]
-y = np.concatenate([np.zeros(int(J['lead'] * sr0), np.int16)] + out)
+y = np.concatenate([np.zeros(int(J.get('lead', .6) * sr0), np.int16)] + out)
 with wave.open('audio/voice.wav', 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr0); w.writeframes(y.tobytes())
 open('audio/narration.txt', 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
 json.dump(chap, open(f'{DIR}/chapters.json', 'w'))
